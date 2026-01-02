@@ -1,0 +1,288 @@
+:root {
+    --bg-dark: #050a14;
+    --card-bg: #0b1a2e;
+    --gold: #d4af37;
+    --gold-glow: #f1c40f;
+    --text-main: #ffffff;
+    --text-muted: #b3b3b3;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: linear-gradient(to bottom, #02050a, var(--bg-dark));
+}
+
+.logo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    object-fit: cover;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    flex: 1;
+}
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem; /* Space for the glow */
+    padding: 1rem;
+}
+
+/* Card & LED Effect */
+.card-wrapper {
+    position: relative;
+    border-radius: 16px;
+    padding: 4px; /* Width of the LED border */
+    overflow: hidden;
+    background: transparent;
+    transition: transform 0.3s ease;
+}
+
+.card-wrapper:hover {
+    transform: translateY(-5px);
+}
+
+/* The rotating gradient */
+.card-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        transparent, 
+        transparent, 
+        transparent, 
+        var(--gold)
+    );
+    animation: rotate 4s linear infinite;
+    z-index: 0;
+}
+
+.card-wrapper::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        transparent, 
+        transparent, 
+        transparent, 
+        var(--gold)
+    );
+    animation: rotate 4s linear infinite;
+    animation-delay: -2s; /* Offset for double beam effect */
+    z-index: 0;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Inner Card */
+.card {
+    position: relative;
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+.plan-title {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+    padding-bottom: 1rem;
+    width: 100%;
+    text-align: center;
+}
+
+.plan-details {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.8rem;
+    border-radius: 8px;
+    border-right: 3px solid var(--gold);
+}
+
+.detail-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.detail-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.empty-field {
+    height: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px dashed rgba(212, 175, 55, 0.3);
+    border-radius: 6px;
+    margin-top: 0.5rem;
+}
+
+/* Footer */
+footer {
+    background-color: #02050a;
+    padding: 2rem;
+    margin-top: 3rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    text-align: center;
+}
+
+.btn-telegram {
+    display: inline-block;
+    background: linear-gradient(45deg, #0088cc, #005f8f);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(0, 136, 204, 0.4);
+}
+
+.btn-telegram:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 136, 204, 0.6);
+}
+
+.agent-info {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.gold-text {
+    color: var(--gold);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.copyright {
+    color: #555;
+    font-size: 0.8rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .plans-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Important Notes Section */
+.important-notes-container {
+    max-width: 900px;
+    margin: 4rem auto 2rem;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+}
+
+.important-notes-container h2 {
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.notes-list {
+    list-style: none;
+    padding: 0;
+}
+
+.notes-list li {
+    position: relative;
+    padding: 10px 20px 10px 0; /* Right padding for bullet since RTL */
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.notes-list li:last-child {
+    border-bottom: none;
+}
+
+.notes-list li::before {
+    content: '•';
+    color: var(--gold);
+    font-size: 1.5rem;
+    position: absolute;
+    right: -15px; /* Adjust for RTL */
+    top: 5px;
+}
+
